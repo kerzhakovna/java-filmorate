@@ -20,9 +20,9 @@ public class FilmController {
         return filmService.createFilm(film);
     }
 
-    @PutMapping("/{filmId}")
-    public Film updateFilm(@PathVariable Long filmId, @Valid @RequestBody Film film) {
-        return filmService.updateFilm(filmId, film);
+    @PutMapping
+    public Film updateFilm(@Valid @RequestBody Film film) {
+        return filmService.updateFilm(film);
     }
 
     @GetMapping

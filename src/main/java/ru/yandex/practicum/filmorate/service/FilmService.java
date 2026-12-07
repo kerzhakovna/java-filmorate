@@ -23,13 +23,12 @@ public class FilmService {
         return film;
     }
 
-    public Film updateFilm(Long id, Film updateFilm) {
-        updateFilm.setId(id);
+    public Film updateFilm(Film updateFilm) {
         Film updated = films.stream()
                 .filter(f -> f.getId().equals(updateFilm.getId()))
                 .map(user -> updateFilm)
                 .findAny()
-                .orElseThrow(() -> new NotFoundException(String.format("Фильм с id=%d не найден", id)));
+                .orElseThrow(() -> new NotFoundException(String.format("Фильм с id=%d не найден", updateFilm.getId())));
 
         log.info("Изменен фильм с id={}", updated.getId());
         return updated;

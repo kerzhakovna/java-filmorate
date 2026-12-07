@@ -20,9 +20,9 @@ public class UserController {
         return userService.createUser(user);
     }
 
-    @PutMapping("/{userId}")
-    public User updateUser(@PathVariable Long userId, @Valid @RequestBody User user) {
-        return userService.updateUser(userId, user);
+    @PutMapping
+    public User updateUser(@Valid @RequestBody User user) {
+        return userService.updateUser(user);
     }
 
     @GetMapping

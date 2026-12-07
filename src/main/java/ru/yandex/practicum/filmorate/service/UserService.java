@@ -23,15 +23,14 @@ public class UserService {
         return user;
     }
 
-    public User updateUser(Long id, User updateUser) {
-        updateUser.setId(id);
+    public User updateUser(User updateUser) {
         User updated = users.stream()
                 .filter(u -> u.getId().equals(updateUser.getId()))
                 .map(user -> updateUser)
                 .findAny()
-                .orElseThrow(() -> new NotFoundException(String.format("Пользователь с id=%d не найден", id)));
+                .orElseThrow(() -> new NotFoundException(String.format("Пользователь с id=%d не найден", updateUser.getId())));
 
-        log.info("Изменен пользователь id={}", id);
+        log.info("Изменен пользователь id={}", updated.getId());
         return updated;
     }
 
